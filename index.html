@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zoom susitikimas su Andriumi Auguliu</title>
-<meta name="description" content="Prisijunk prie Zoom susitikimo su Andriumi Auguliu.">
+<title>Meet with Andrew · Susitikimas su Andriumi</title>
+<meta name="description" content="Meet with Andrew Augulis on Zoom. Prisijunk prie Zoom susitikimo su Andriumi Auguliu.">
 <!-- OG žymes Claude atnaujina kiekvienam renginiui (Facebook / Messenger peržiūrai) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zoomcall.eu/">
-<meta property="og:title" content="November to Remember – Zinzino partnerių renginys">
-<meta property="og:description" content="Lapkričio 7 d. 11:00, Congress Avenue, Vilnius ir Zoom. Pranešėjas Andrius Augulis, online svečias Hilde Saele.">
-<meta property="og:image" content="https://tickets.paysera.com/public/images/acf73f16-d7ab-11f1-b0c9-bc2411da9209/zinzino-partneriu-renginys-november-to-remember_lt__1793734392_791d9c1f.jpeg">
+<meta property="og:title" content="Meet with Andrew · Susitikimas su Andriumi">
+<meta property="og:description" content="Join Andrew Augulis on Zoom · Prisijunk prie Zoom pokalbio su Andriumi Auguliu">
+<meta property="og:image" content="https://zoomcall.eu/images/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,7 +19,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:24px 16px 48px}
 main{width:100%;max-width:560px}
-.hello{font-family:Fraunces,serif;font-size:15px;color:var(--warm);letter-spacing:.02em;margin-bottom:14px;min-height:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.hello{font-family:Fraunces,serif;font-size:15px;color:var(--warm);letter-spacing:.02em;min-height:20px}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex-shrink:0}
+.langs a{color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.08em;padding:6px 12px}
+.langs a.on{background:var(--ink);color:var(--bg)}
 .hero{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .hero img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
 .body{padding:22px 22px 24px}
@@ -54,7 +58,8 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
 </head>
 <body>
 <main>
-  <p class="hello" id="hello"></p>
+  <div class="top"><p class="hello" id="hello"></p>
+    <nav class="langs"><a href="?lang=lt" data-l="lt">LT</a><a href="?lang=en" data-l="en">EN</a></nav></div>
   <article class="hero">
     <img id="img" alt="">
     <div class="body">
@@ -75,25 +80,26 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
         <a id="ics" href="#">Apple / Outlook</a>
       </div>
       <a class="btn alt" id="link" href="#" rel="noopener" hidden></a>
-      <section id="prog" hidden><h2>Programa</h2><table id="progT"></table></section>
-      <section id="tops" hidden><h2>Temos</h2><ul id="topsL"></ul></section>
+      <section id="prog" hidden><h2 id="progH"></h2><table id="progT"></table></section>
+      <section id="tops" hidden><h2 id="topsH"></h2><ul id="topsL"></ul></section>
       <p class="meta" id="meta"></p>
     </div>
   </article>
-  <footer>Andrius Augulis · zoomcall.eu</footer>
+  <footer id="foot"></footer>
 </main>
 
-<!-- RENGINIO NUSTATYMAI. Claude keičia tik šį bloką (arba event.json). -->
+<!-- RENGINIO NUSTATYMAI. Claude keičia tik šį bloką (arba event.json).
+     Tekstas gali būti eilutė (ta pati abiem kalboms) arba {"lt": "...", "en": "..."}. -->
 <script type="application/json" id="config">
 {
   "lang": "lt",
-  "host": "Andrius Augulis",
+  "host": {"lt": "Andrius Augulis", "en": "Andrew Augulis"},
   "zoom": "https://us02web.zoom.us/j/2799548599",
   "meetingId": "279 954 8599",
   "default": {
-    "kicker": "Asmeninis Zoom kambarys",
-    "title": "Prisijunk prie Zoom pokalbio su Andriumi",
-    "desc": "Paspausk mygtuką. Zoom atsidarys naršyklėje arba programėlėje.",
+    "kicker": {"lt": "Asmeninis Zoom kambarys", "en": "Personal Zoom room"},
+    "title": {"lt": "Susitikti su Andriumi", "en": "Meet with Andrew"},
+    "desc": {"lt": "Paspausk mygtuką. Zoom atsidarys naršyklėje arba programėlėje.", "en": "Tap the button. Zoom opens in your browser or the app."},
     "image": ""
   },
   "event": {
@@ -146,18 +152,33 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
 <script>
 (function(){
 const C = JSON.parse(document.getElementById('config').textContent);
+// Kalba: ?lang=en|lt  >  anksčiau pasirinkta  >  naršyklės kalba (lt → LT, kita → EN)
+const qs = new URLSearchParams(location.search);
+let lang = (qs.get('lang')||'').toLowerCase();
+try{ if(lang==='lt'||lang==='en') localStorage.setItem('lang',lang); else lang = localStorage.getItem('lang')||''; }catch(e){}
+if(lang!=='lt' && lang!=='en') lang = /^lt\b/i.test(navigator.language||'') ? 'lt' : 'en';
+C.lang = lang;
+document.documentElement.lang = lang;
+const tr = v => v && typeof v==='object' && !Array.isArray(v) ? (v[lang] || v.lt || v.en || '') : v;
 const T = {
   lt:{hi:n=>`Labas, ${n}! Laukiu tavęs.`,join:'Prisijungti prie Zoom',joinLive:'Prisijungti dabar',soon:'Prasideda netrukus',live:'Vyksta dabar',ended:'Renginys baigėsi',
       d:'d.',h:'val.',m:'min.',s:'sek.',id:'Meeting ID',days:['sekmadienis','pirmadienis','antradienis','trečiadienis','ketvirtadienis','penktadienis','šeštadienis'],
-      months:['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'],calDesc:'Prisijungimas: https://zoomcall.eu'},
+      months:['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'],calDesc:'Prisijungimas: https://zoomcall.eu',prog:'Programa',tops:'Temos',ics:'renginys.ics'},
   en:{hi:n=>`Hi ${n}! See you there.`,join:'Join the Zoom call',joinLive:'Join now',soon:'Starting soon',live:'Live now',ended:'This event has ended',
-      d:'days',h:'hrs',m:'min',s:'sec',id:'Meeting ID',days:null,months:null,calDesc:'Join: https://zoomcall.eu'}
+      d:'days',h:'hrs',m:'min',s:'sec',id:'Meeting ID',days:null,months:null,calDesc:'Join: https://zoomcall.eu',prog:'Schedule',tops:'Topics',ics:'event.ics'}
 };
-const L = T[C.lang] || T.lt;
+const L = T[lang];
 const $ = id => document.getElementById(id);
+document.querySelectorAll('.langs a').forEach(a=>{
+  if(a.dataset.l===lang) a.classList.add('on');
+  const u = new URLSearchParams(location.search); u.set('lang',a.dataset.l); a.href = '?'+u.toString()+location.hash;
+});
+const host = tr(C.host);
+$('foot').textContent = host + ' · zoomcall.eu';
+$('progH').textContent = L.prog; $('topsH').textContent = L.tops;
 
 // Asmeninis pasveikinimas: zoomcall.eu/?v=Tomas  (arba #Tomas)
-let name = new URLSearchParams(location.search).get('v') || decodeURIComponent((location.hash||'').slice(1));
+let name = qs.get('v') || decodeURIComponent((location.hash||'').slice(1));
 name = (name||'').replace(/[<>"]/g,'').trim().slice(0,30);
 if(name) $('hello').textContent = L.hi(name.charAt(0).toUpperCase()+name.slice(1));
 
@@ -165,32 +186,34 @@ const now = Date.now();
 const ev = C.event && C.event.start ? C.event : null;
 const st = ev ? Date.parse(ev.start) : 0, en = ev ? Date.parse(ev.end || ev.start) : 0;
 const active = ev && now < en;                 // po pabaigos – grįžta į įprastą vaizdą
-const D = active ? ev : C.default;
+const R = active ? ev : C.default;
+const D = {kicker:tr(R.kicker), title:tr(R.title), desc:tr(R.desc), image:tr(R.image)};
 
 $('kicker').textContent = D.kicker; $('title').textContent = D.title; $('desc').textContent = D.desc;
 document.title = D.title;
-$('img').src = D.image || cover(D.title, active ? D.kicker : C.host);
+$('img').src = D.image || cover(D.title, active ? D.kicker : host);
 $('img').alt = D.title;
-$('img').onerror = function(){ this.onerror=null; this.src = cover(D.title, active ? D.kicker : C.host); };
+$('img').onerror = function(){ this.onerror=null; this.src = cover(D.title, active ? D.kicker : host); };
 const join = $('join'); join.href = (active && ev.zoom) || C.zoom; join.textContent = L.join;
 $('meta').innerHTML = `${L.id}: <code>${(active && ev.meetingId) || C.meetingId}</code>`;
 
 if(!active){ $('whenRow').hidden = true; return; }
 
-if(ev.venue){$('venue').hidden=false;$('venueA').textContent=ev.venue;$('venueA').href=ev.venueUrl||'#';}
-if(ev.link){$('link').hidden=false;$('link').href=ev.link;$('link').textContent=ev.linkText||ev.link;}
-if(ev.program){$('prog').hidden=false;$('progT').innerHTML=ev.program.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');}
-if(ev.topics){$('tops').hidden=false;$('topsL').innerHTML=ev.topics.map(t=>`<li>${t}</li>`).join('');}
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+if(ev.venue){$('venue').hidden=false;$('venueA').textContent=tr(ev.venue);$('venueA').href=ev.venueUrl||'#';}
+if(ev.link){$('link').hidden=false;$('link').href=ev.link;$('link').textContent=tr(ev.linkText)||ev.link;}
+if(ev.program){$('prog').hidden=false;$('progT').innerHTML=ev.program.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(tr(r[1]))}</td></tr>`).join('');}
+if(ev.topics){$('tops').hidden=false;$('topsL').innerHTML=ev.topics.map(t=>`<li>${esc(tr(t))}</li>`).join('');}
 $('when').textContent = fmt(new Date(st)) + '–' + hm(new Date(en));
 $('cal').hidden = false;
 const g = d => new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-$('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ev.title)+
-  '&dates='+g(st)+'/'+g(en)+'&details='+encodeURIComponent(ev.desc+'\n\n'+L.calDesc)+'&location='+encodeURIComponent(ev.venue||'https://zoomcall.eu');
+$('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(D.title)+
+  '&dates='+g(st)+'/'+g(en)+'&details='+encodeURIComponent(D.desc+'\n\n'+L.calDesc)+'&location='+encodeURIComponent(tr(ev.venue)||'https://zoomcall.eu');
 const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//zoomcall.eu//LT','BEGIN:VEVENT','UID:'+g(st)+'@zoomcall.eu','DTSTAMP:'+g(now),
-  'DTSTART:'+g(st),'DTEND:'+g(en),'SUMMARY:'+ev.title,'DESCRIPTION:'+(ev.desc+' '+L.calDesc).replace(/\n/g,' '),'LOCATION:'+(ev.venue||'https://zoomcall.eu').replace(/,/g,'\\,'),
-  'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+ev.title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  'DTSTART:'+g(st),'DTEND:'+g(en),'SUMMARY:'+D.title,'DESCRIPTION:'+(D.desc+' '+L.calDesc).replace(/\n/g,' '),'LOCATION:'+(tr(ev.venue)||'https://zoomcall.eu').replace(/,/g,'\\,'),
+  'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+D.title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
 $('ics').href = 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
-$('ics').setAttribute('download','renginys.ics');
+$('ics').setAttribute('download',L.ics);
 
 function tick(){
   const t = Date.now(), left = st - t;
