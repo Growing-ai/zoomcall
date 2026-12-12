@@ -36,6 +36,10 @@ h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(26px,6vw,36px);lin
 .dot{width:8px;height:8px;border-radius:50%;background:var(--warm)}
 .live .dot{background:#3ddc84;box-shadow:0 0 0 0 #3ddc84;animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}100%{box-shadow:0 0 0 12px rgba(61,220,132,0)}}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.zones div{background:#0f1319;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.zones span{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.zones b{font-family:Fraunces,serif;font-size:28px;color:var(--warm)}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
 .count div{background:#0f1319;border:1px solid var(--line);border-radius:12px;padding:10px 0;text-align:center}
 .count b{display:block;font-family:Fraunces,serif;font-size:24px}
@@ -69,6 +73,7 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
       <p class="kicker" id="kicker"></p>
       <h1 id="title"></h1>
       <p class="desc" id="desc"></p>
+      <div class="zones" id="zones" hidden></div>
       <p class="when" id="whenRow"><span class="dot"></span><span id="when"></span></p>
       <div class="count" id="count" hidden>
         <div><b id="cd">0</b><span id="ld">d.</span></div>
@@ -96,60 +101,64 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
 <script type="application/json" id="config">
 {
   "lang": "lt",
-  "host": {"lt": "Andrius Augulis", "en": "Andrew Augulis"},
+  "host": {
+    "lt": "Andrius Augulis",
+    "en": "Andrew Augulis"
+  },
   "zoom": "https://us02web.zoom.us/j/2799548599",
   "meetingId": "279 954 8599",
   "default": {
-    "welcome": {"lt": "Sveiki atvykę, visi dalyviai! 🇿🇦", "en": "Welcome, all participants! 🇿🇦"},
-    "kicker": {"lt": "Zoom susitikimas · Pietų Afrika", "en": "Zoom meeting · South Africa"},
-    "title": {"lt": "Pietų Afrikos galimybių susitikimas", "en": "South Africa Possibility Meeting"},
-    "desc": {"lt": "Smagu, kad esate čia. Paspauskite mygtuką žemiau – Zoom atsidarys naršyklėje arba programėlėje.", "en": "Great to have you here. Tap the button below to join – Zoom opens in your browser or the app."},
+    "welcome": {
+      "lt": "Sveiki atvykę, visi dalyviai! 🇿🇦",
+      "en": "Welcome, all participants! 🇿🇦"
+    },
+    "kicker": {
+      "lt": "Zoom susitikimas · Pietų Afrika",
+      "en": "Zoom meeting · South Africa"
+    },
+    "title": {
+      "lt": "Pietų Afrikos galimybių susitikimas",
+      "en": "South Africa Possibility Meeting"
+    },
+    "desc": {
+      "lt": "Smagu, kad esate čia. Paspauskite mygtuką žemiau – Zoom atsidarys naršyklėje arba programėlėje.",
+      "en": "Great to have you here. Tap the button below to join – Zoom opens in your browser or the app."
+    },
     "image": "images/south-africa.jpg",
     "credit": "Photo: Table Mountain, Cape Town · Danie van der Merwe, CC BY 2.0"
   },
   "event": {
-    "kicker": "Zinzino partnerių renginys · Vilnius + Zoom",
-    "title": "November to Remember",
-    "desc": "Pagrindinis pranešėjas – Andrius Augulis. Specialus online svečias – Hilde Saele. Negali atvykti į salę? Prisijunk per Zoom.",
-    "image": "https://tickets.paysera.com/public/images/acf73f16-d7ab-11f1-b0c9-bc2411da9209/zinzino-partneriu-renginys-november-to-remember_lt__1793734392_791d9c1f.jpeg",
-    "start": "2026-11-07T11:00:00+02:00",
-    "end": "2026-11-07T16:30:00+02:00",
-    "venue": "Congress Avenue, Gedimino pr. 12, Vilnius",
-    "venueUrl": "https://maps.google.com/?q=Congress+Avenue+Gedimino+pr.+12+Vilnius",
-    "link": "https://tickets.paysera.com/lt/event/zinzino-partneriu-renginys-november-to-remember",
-    "linkText": "Bilietai į salę (15–35 €)",
-    "program": [
+    "kicker": {
+      "lt": "Zoom susitikimas · Pietų Afrika",
+      "en": "Zoom meeting · South Africa"
+    },
+    "title": {
+      "lt": "Pietų Afrikos galimybių susitikimas",
+      "en": "South Africa Possibility Meeting"
+    },
+    "desc": {
+      "lt": "Smagu, kad esate čia. Paspauskite mygtuką žemiau – Zoom atsidarys naršyklėje arba programėlėje.",
+      "en": "Great to have you here. Tap the button below to join – Zoom opens in your browser or the app."
+    },
+    "image": "images/south-africa.jpg",
+    "start": "2026-12-12T10:00:00+02:00",
+    "end": "2026-12-12T12:00:00+02:00",
+    "zones": [
       [
-        "10:30",
-        "Renkamės"
+        {
+          "lt": "Lietuva",
+          "en": "Lithuania"
+        },
+        "Europe/Vilnius"
       ],
       [
-        "11:00–13:00",
-        "Pirmoji dalis"
-      ],
-      [
-        "13:00–14:30",
-        "Pietūs"
-      ],
-      [
-        "14:30–16:30",
-        "Antroji dalis"
-      ],
-      [
-        "16:30",
-        "Kava, desertai, sprendimai ir mini after party"
+        {
+          "lt": "Pietų Afrika",
+          "en": "South Africa"
+        },
+        "Africa/Johannesburg"
       ]
-    ],
-    "topics": [
-      "Kodėl Zinzino?",
-      "Kaip efektyviai išnaudoti kampanijas",
-      "Naujų produktų pristatymas",
-      "Kaip užmegzti kontaktą su naujais žmonėmis",
-      "Tikslai ateinančiam mėnesiui ir metams",
-      "Kodėl svarbu dalyvauti „Rank Up“ skambučiuose"
-    ],
-    "zoom": "https://us02web.zoom.us/j/85661945820",
-    "meetingId": "856 6194 5820"
+    ]
   }
 }
 </script>
@@ -195,8 +204,9 @@ const active = ev && now < en;                 // po pabaigos – grįžta į į
 const R = active ? ev : C.default;
 const D = {kicker:tr(R.kicker), title:tr(R.title), desc:tr(R.desc), image:tr(R.image)};
 
-if(!name && R.welcome) $('hello').textContent = tr(R.welcome);
-if(R.credit) $('foot').innerHTML = esc0(host)+' · zoomcall.eu<br><span class="credit">'+esc0(tr(R.credit))+'</span>';
+const WEL = R.welcome || C.default.welcome, CRED = R.credit || C.default.credit;
+if(!name && WEL) $('hello').textContent = tr(WEL);
+if(CRED) $('foot').innerHTML = esc0(host)+' · zoomcall.eu<br><span class="credit">'+esc0(tr(CRED))+'</span>';
 $('kicker').textContent = D.kicker; $('title').textContent = D.title; $('desc').textContent = D.desc;
 document.title = D.title;
 $('img').src = D.image || cover(D.title, active ? D.kicker : host);
@@ -213,6 +223,7 @@ if(ev.link){$('link').hidden=false;$('link').href=ev.link;$('link').textContent=
 if(ev.program){$('prog').hidden=false;$('progT').innerHTML=ev.program.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(tr(r[1]))}</td></tr>`).join('');}
 if(ev.topics){$('tops').hidden=false;$('topsL').innerHTML=ev.topics.map(t=>`<li>${esc(tr(t))}</li>`).join('');}
 $('when').textContent = fmt(new Date(st)) + '–' + hm(new Date(en));
+if(ev.zones){$('zones').hidden=false;$('zones').innerHTML=ev.zones.map(z=>`<div><span>${esc(tr(z[0]))}</span><b>${new Date(st).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z[1]})}</b></div>`).join('');}
 $('cal').hidden = false;
 const g = d => new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(D.title)+
