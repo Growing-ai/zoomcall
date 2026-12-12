@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meet with Andrew · Susitikimas su Andriumi</title>
-<meta name="description" content="Meet with Andrew Augulis on Zoom. Prisijunk prie Zoom susitikimo su Andriumi Auguliu.">
+<title>South Africa Possibility Meeting</title>
+<meta name="description" content="South Africa Possibility Meeting on Zoom with Andrew Augulis. Welcome all participants!">
 <!-- OG žymes Claude atnaujina kiekvienam renginiui (Facebook / Messenger peržiūrai) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zoomcall.eu/">
-<meta property="og:title" content="Meet with Andrew · Susitikimas su Andriumi">
-<meta property="og:description" content="Join Andrew Augulis on Zoom · Prisijunk prie Zoom pokalbio su Andriumi Auguliu">
-<meta property="og:image" content="https://zoomcall.eu/images/og.png">
+<meta property="og:title" content="South Africa Possibility Meeting">
+<meta property="og:description" content="Welcome all participants! Join the Zoom meeting with Andrew Augulis.">
+<meta property="og:image" content="https://zoomcall.eu/images/south-africa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,7 +22,7 @@
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:24px 16px 48px}
 main{width:100%;max-width:560px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.hello{font-family:Fraunces,serif;font-size:15px;color:var(--warm);letter-spacing:.02em;min-height:20px}
+.hello{font-family:Fraunces,serif;font-size:17px;color:var(--warm);letter-spacing:.02em;min-height:20px}
 .langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex-shrink:0}
 .langs a{color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.08em;padding:6px 12px}
 .langs a.on{background:var(--ink);color:var(--bg)}
@@ -47,7 +49,8 @@ h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(26px,6vw,36px);lin
 .cal a{display:block;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-size:14px;font-weight:500;background:#0f1319}
 .meta{margin-top:16px;font-size:13px;color:var(--mute);text-align:center}
 .meta code{color:var(--ink)}
-footer{margin-top:22px;text-align:center;font-size:12px;color:#5d6672}
+footer{margin-top:22px;text-align:center;font-size:12px;color:#5d6672;line-height:1.7}
+.credit{font-size:11px;opacity:.8}
 .venue{margin-top:10px;font-size:15px}.venue a{color:var(--ink)}
 .alt{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:15px;padding:13px}
 section{margin-top:22px}h2{font-family:Fraunces,serif;font-size:19px;margin-bottom:8px}
@@ -97,10 +100,12 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
   "zoom": "https://us02web.zoom.us/j/2799548599",
   "meetingId": "279 954 8599",
   "default": {
-    "kicker": {"lt": "Asmeninis Zoom kambarys", "en": "Personal Zoom room"},
-    "title": {"lt": "Susitikti su Andriumi", "en": "Meet with Andrew"},
-    "desc": {"lt": "Paspausk mygtuką. Zoom atsidarys naršyklėje arba programėlėje.", "en": "Tap the button. Zoom opens in your browser or the app."},
-    "image": ""
+    "welcome": {"lt": "Sveiki atvykę, visi dalyviai! 🇿🇦", "en": "Welcome, all participants! 🇿🇦"},
+    "kicker": {"lt": "Zoom susitikimas · Pietų Afrika", "en": "Zoom meeting · South Africa"},
+    "title": {"lt": "Pietų Afrikos galimybių susitikimas", "en": "South Africa Possibility Meeting"},
+    "desc": {"lt": "Smagu, kad esate čia. Paspauskite mygtuką žemiau – Zoom atsidarys naršyklėje arba programėlėje.", "en": "Great to have you here. Tap the button below to join – Zoom opens in your browser or the app."},
+    "image": "images/south-africa.jpg",
+    "credit": "Photo: Table Mountain, Cape Town · Danie van der Merwe, CC BY 2.0"
   },
   "event": {
     "kicker": "Zinzino partnerių renginys · Vilnius + Zoom",
@@ -182,6 +187,7 @@ let name = qs.get('v') || decodeURIComponent((location.hash||'').slice(1));
 name = (name||'').replace(/[<>"]/g,'').trim().slice(0,30);
 if(name) $('hello').textContent = L.hi(name.charAt(0).toUpperCase()+name.slice(1));
 
+function esc0(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 const now = Date.now();
 const ev = C.event && C.event.start ? C.event : null;
 const st = ev ? Date.parse(ev.start) : 0, en = ev ? Date.parse(ev.end || ev.start) : 0;
@@ -189,6 +195,8 @@ const active = ev && now < en;                 // po pabaigos – grįžta į į
 const R = active ? ev : C.default;
 const D = {kicker:tr(R.kicker), title:tr(R.title), desc:tr(R.desc), image:tr(R.image)};
 
+if(!name && R.welcome) $('hello').textContent = tr(R.welcome);
+if(R.credit) $('foot').innerHTML = esc0(host)+' · zoomcall.eu<br><span class="credit">'+esc0(tr(R.credit))+'</span>';
 $('kicker').textContent = D.kicker; $('title').textContent = D.title; $('desc').textContent = D.desc;
 document.title = D.title;
 $('img').src = D.image || cover(D.title, active ? D.kicker : host);
