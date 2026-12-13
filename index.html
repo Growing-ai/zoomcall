@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meet with Andrew · Susitikimas su Andriumi</title>
-<meta name="description" content="Meet with Andrew Augulis on Zoom. Prisijunk prie Zoom susitikimo su Andriumi Auguliu.">
+<title>Teisora Meeting · One Teisora €1B</title>
+<meta name="description" content="Teisora meeting on Zoom, today 22:30 (Lithuania). One Teisora, €1B valuation – the unicorn mission.">
 <!-- OG žymes Claude atnaujina kiekvienam renginiui (Facebook / Messenger peržiūrai) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zoomcall.eu/">
-<meta property="og:title" content="Meet with Andrew · Susitikimas su Andriumi">
-<meta property="og:description" content="Join Andrew Augulis on Zoom · Prisijunk prie Zoom pokalbio su Andriumi Auguliu">
-<meta property="og:image" content="https://zoomcall.eu/images/og.png">
+<meta property="og:title" content="Teisora Meeting · One Teisora €1B 🦄">
+<meta property="og:description" content="Today 22:30 (Lithuania) on Zoom. One Teisora, €1B valuation – the unicorn mission.">
+<meta property="og:image" content="https://zoomcall.eu/images/teisora.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -124,41 +124,21 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
   },
   "event": {
     "welcome": {
-      "lt": "Sveiki atvykę, visi dalyviai! 🇿🇦",
-      "en": "Welcome, all participants! 🇿🇦"
+      "lt": "Sveiki atvykę į Teisoros susitikimą! 🦄",
+      "en": "Welcome to the Teisora meeting! 🦄"
     },
-    "kicker": {
-      "lt": "Zoom susitikimas · Pietų Afrika",
-      "en": "Zoom meeting · South Africa"
-    },
+    "kicker": "One Teisora · €1B mission",
     "title": {
-      "lt": "Pietų Afrikos galimybių susitikimas",
-      "en": "South Africa Possibility Meeting"
+      "lt": "Teisoros susitikimas",
+      "en": "Teisora Meeting"
     },
     "desc": {
-      "lt": "Smagu, kad esate čia. Paspauskite mygtuką žemiau – Zoom atsidarys naršyklėje arba programėlėje.",
-      "en": "Great to have you here. Tap the button below to join – Zoom opens in your browser or the app."
+      "lt": "Tikslas – One Teisora ir 1 milijardo vertė. Kuriame vienaragį. 🦄 Paspausk mygtuką ir prisijunk prie Zoom.",
+      "en": "The goal: One Teisora and a 1 billion valuation. We're building a unicorn. 🦄 Tap the button to join on Zoom."
     },
-    "image": "images/south-africa.jpg",
-    "credit": "Photo: Table Mountain, Cape Town · Danie van der Merwe, CC BY 2.0",
-    "start": "2026-12-12T10:00:00+02:00",
-    "end": "2026-12-12T12:00:00+02:00",
-    "zones": [
-      [
-        {
-          "lt": "Lietuva",
-          "en": "Lithuania"
-        },
-        "Europe/Vilnius"
-      ],
-      [
-        {
-          "lt": "Pietų Afrika",
-          "en": "South Africa"
-        },
-        "Africa/Johannesburg"
-      ]
-    ]
+    "image": "images/teisora.jpg",
+    "start": "2026-12-13T22:30:00+02:00",
+    "end": "2026-12-14T00:00:00+02:00"
   }
 }
 </script>
@@ -188,7 +168,7 @@ document.querySelectorAll('.langs a').forEach(a=>{
   const u = new URLSearchParams(location.search); u.set('lang',a.dataset.l); a.href = '?'+u.toString()+location.hash;
 });
 const host = tr(C.host);
-$('foot').textContent = host + ' · zoomcall.eu';
+$('foot').textContent = 'zoomcall.eu';
 $('progH').textContent = L.prog; $('topsH').textContent = L.tops;
 
 // Asmeninis pasveikinimas: zoomcall.eu/?v=Tomas  (arba #Tomas)
@@ -206,7 +186,7 @@ const D = {kicker:tr(R.kicker), title:tr(R.title), desc:tr(R.desc), image:tr(R.i
 
 const WEL = R.welcome || C.default.welcome, CRED = R.credit || C.default.credit;
 if(!name && WEL) $('hello').textContent = tr(WEL);
-if(CRED) $('foot').innerHTML = esc0(host)+' · zoomcall.eu<br><span class="credit">'+esc0(tr(CRED))+'</span>';
+if(CRED) $('foot').innerHTML = 'zoomcall.eu<br><span class="credit">'+esc0(tr(CRED))+'</span>';
 $('kicker').textContent = D.kicker; $('title').textContent = D.title; $('desc').textContent = D.desc;
 document.title = D.title;
 $('img').src = D.image || cover(D.title, active ? D.kicker : host);
