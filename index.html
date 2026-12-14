@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teisora Meeting · One Teisora €1B</title>
-<meta name="description" content="Teisora meeting on Zoom, today 22:30 (Lithuania). One Teisora, €1B valuation – the unicorn mission.">
+<title>Labdarių g. gyventi nebeįmanoma – susitikimas gruodžio 15 d. 18:00</title>
+<meta name="description" content="Labdarių g. gyventojų susitikimas su Vilniaus naktiniu biuru: antradienį, gruodžio 15 d., 18:00, Zoom.">
 <!-- OG žymes Claude atnaujina kiekvienam renginiui (Facebook / Messenger peržiūrai) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zoomcall.eu/">
-<meta property="og:title" content="Teisora Meeting · One Teisora €1B 🦄">
-<meta property="og:description" content="Today 22:30 (Lithuania) on Zoom. One Teisora, €1B valuation – the unicorn mission.">
-<meta property="og:image" content="https://zoomcall.eu/images/teisora.jpg">
+<meta property="og:title" content="Labdarių g. gyventi nebeįmanoma">
+<meta property="og:description" content="Gyventojų susitikimas su Vilniaus naktiniu biuru · antradienį, gruodžio 15 d., 18:00 · Zoom">
+<meta property="og:image" content="https://zoomcall.eu/images/labdariu.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -59,6 +59,17 @@ section{margin-top:22px}h2{font-family:Fraunces,serif;font-size:19px;margin-bott
 table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--warm);white-space:nowrap;padding-right:14px;font-weight:600}
 ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
 [hidden]{display:none!important}
+.vid{position:relative;aspect-ratio:16/9;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vl{list-style:none;padding:0}.vl li{border-bottom:1px solid var(--line)}.vl a{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;padding:10px 0;font-size:14px}
+.vl a:before{content:"▶";color:var(--warm);font-size:11px}
+.alert ul{list-style:none;padding:0}.alert li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid var(--line);color:var(--ink);line-height:1.45}
+.alert li:before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--warm)}
+body.alarm{--bg:#0a0606;--card:#140c0c;--line:#3a1a1a;--warm:#ff4040;--accent:#d81e1e;--mute:#b08a8a;background:radial-gradient(ellipse at top,#2a0808 0,#0a0606 60%)}
+body.alarm .hero{border-color:#5a1717;box-shadow:0 0 0 1px #5a1717,0 20px 60px rgba(216,30,30,.18)}
+body.alarm h1{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+body.alarm .kicker{color:#ff6b6b}
+body.alarm .join{background:#d81e1e}
+body.alarm .join.hot{box-shadow:0 0 0 4px rgba(216,30,30,.3)}
 </style>
 </head>
 <body>
@@ -66,7 +77,7 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
   <div class="top"><p class="hello" id="hello"></p>
     <nav class="langs"><a href="?lang=lt" data-l="lt">LT</a><a href="?lang=en" data-l="en">EN</a></nav></div>
   <article class="hero">
-    <img id="img" alt="">
+    <img id="img" alt=""><div class="vid" id="vid" hidden></div>
     <div class="body">
       <p class="kicker" id="kicker"></p>
       <h1 id="title"></h1>
@@ -88,6 +99,8 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
       <a class="btn alt" id="link" href="#" rel="noopener" hidden></a>
       <section id="prog" hidden><h2 id="progH"></h2><table id="progT"></table></section>
       <section id="tops" hidden><h2 id="topsH"></h2><ul id="topsL"></ul></section>
+      <div id="secs"></div>
+      <section id="vids" hidden><h2 id="vidsH"></h2><ul class="vl" id="vidsL"></ul></section>
       <p class="meta" id="meta"></p>
     </div>
   </article>
@@ -123,22 +136,63 @@ ul{padding-left:18px;color:#c9cfd6;font-size:14px;line-height:1.8}
     "image": ""
   },
   "event": {
-    "welcome": {
-      "lt": "Sveiki atvykę į Teisoros susitikimą! 🦄",
-      "en": "Welcome to the Teisora meeting! 🦄"
-    },
-    "kicker": "One Teisora · €1B mission",
-    "title": {
-      "lt": "Teisoros susitikimas",
-      "en": "Teisora Meeting"
-    },
-    "desc": {
-      "lt": "Tikslas – One Teisora ir 1 milijardo vertė. Kuriame vienaragį. 🦄 Paspausk mygtuką ir prisijunk prie Zoom.",
-      "en": "The goal: One Teisora and a 1 billion valuation. We're building a unicorn. 🦄 Tap the button to join on Zoom."
-    },
-    "image": "images/teisora.jpg",
-    "start": "2026-12-13T22:30:00+02:00",
-    "end": "2026-12-14T00:00:00+02:00"
+    "theme": "alarm",
+    "welcome": "Sveiki, Naktinio biuro ir gyventojų atstovai",
+    "kicker": "Gyventojų susitikimas · Labdarių g. 4, 6A, 8A",
+    "title": "Labdarių g. gyventi nebeįmanoma",
+    "desc": "Šalia Labdarių g. 8 (klubas „Botanikas“ ir baras „Pablo pub“) kiekvieną savaitgalį: rėkimas po langais, gėrimas gatvėje, muštynės ir policijos iškvietimai. Susitinkame su Vilniaus naktiniu biuru aptarti, kaip tai sustabdyti.",
+    "image": "images/labdariu.jpg",
+    "video": "vM79jFDTjmQ",
+    "showFrom": "2026-12-15T17:45:00+02:00",
+    "start": "2026-12-15T18:00:00+02:00",
+    "end": "2026-12-15T19:30:00+02:00",
+    "sections": [
+      {
+        "title": "Faktai",
+        "alert": true,
+        "items": [
+          "Policija kviečiama kiekvieną savaitgalį",
+          "29 gyventojai pasirašė kolektyvinį kreipimąsi (2026-09-24)",
+          "Savivaldybės komisija bendroves tik įspėjo",
+          "Jau pirmą savaitgalį po įspėjimo po langais vėl vyko muštynės"
+        ]
+      },
+      {
+        "title": "Darbotvarkė",
+        "items": [
+          "Kaip Naktinis biuras ruošiasi spręsti šią problemą",
+          "Ką jau darote su „Botaniko“ ir „Pablo pub“ valdytojais",
+          "Ką galime padaryti kartu"
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "id": "vM79jFDTjmQ",
+        "t": "2026-11-14/15 nakties muštynės (8 min.)"
+      },
+      {
+        "id": "kgORcfFtXZc",
+        "t": "Muštynės, žmogus prispaudžiamas prie grindinio"
+      },
+      {
+        "id": "n4hs-mxujsY",
+        "t": "Muštynės (2)"
+      },
+      {
+        "id": "8oH7SFUWyy0",
+        "t": "Lankytojų siautėjimas prie barų"
+      },
+      {
+        "id": "_SFcPbJpVY4",
+        "t": "Lankytojų siautėjimas prie barų (2)"
+      },
+      {
+        "id": "xAGU-Mhftk0",
+        "t": "Triukšmas, sklindantis naktį į butus"
+      }
+    ],
+    "lang": "lt"
   }
 }
 </script>
@@ -151,6 +205,7 @@ const qs = new URLSearchParams(location.search);
 let lang = (qs.get('lang')||'').toLowerCase();
 try{ if(lang==='lt'||lang==='en') localStorage.setItem('lang',lang); else lang = localStorage.getItem('lang')||''; }catch(e){}
 if(lang!=='lt' && lang!=='en') lang = /^lt\b/i.test(navigator.language||'') ? 'lt' : 'en';
+{const e=C.event, n=Date.now(); if(e && e.lang && n >= Date.parse(e.showFrom||e.start) && n < Date.parse(e.end||e.start)){ lang=e.lang; document.querySelector('.langs').hidden=true; }}
 C.lang = lang;
 document.documentElement.lang = lang;
 const tr = v => v && typeof v==='object' && !Array.isArray(v) ? (v[lang] || v.lt || v.en || '') : v;
@@ -180,7 +235,9 @@ function esc0(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 const now = Date.now();
 const ev = C.event && C.event.start ? C.event : null;
 const st = ev ? Date.parse(ev.start) : 0, en = ev ? Date.parse(ev.end || ev.start) : 0;
-const active = ev && now < en;                 // po pabaigos – grįžta į įprastą vaizdą
+const sf = ev && ev.showFrom ? Date.parse(ev.showFrom) : 0;
+const active = ev && now >= sf && now < en;
+if(ev && now < sf && sf - now < 2147483000) setTimeout(()=>location.reload(), sf - now + 500);                 // po pabaigos – grįžta į įprastą vaizdą
 const R = active ? ev : C.default;
 const D = {kicker:tr(R.kicker), title:tr(R.title), desc:tr(R.desc), image:tr(R.image)};
 
@@ -202,6 +259,10 @@ if(ev.venue){$('venue').hidden=false;$('venueA').textContent=tr(ev.venue);$('ven
 if(ev.link){$('link').hidden=false;$('link').href=ev.link;$('link').textContent=tr(ev.linkText)||ev.link;}
 if(ev.program){$('prog').hidden=false;$('progT').innerHTML=ev.program.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(tr(r[1]))}</td></tr>`).join('');}
 if(ev.topics){$('tops').hidden=false;$('topsL').innerHTML=ev.topics.map(t=>`<li>${esc(tr(t))}</li>`).join('');}
+if(ev.theme) document.body.classList.add(ev.theme);
+if(ev.video){$('img').hidden=true;$('vid').hidden=false;$('vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ev.video)}?rel=0&playsinline=1" title="${esc(D.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;}
+if(ev.sections){$('secs').innerHTML=ev.sections.map(x=>`<section class="${x.alert?'alert':''}"><h2>${esc(tr(x.title))}</h2><ul>${x.items.map(i=>`<li>${esc(tr(i))}</li>`).join('')}</ul></section>`).join('');}
+if(ev.videos){$('vids').hidden=false;$('vidsH').textContent=lang==='lt'?'Vaizdo įrašai':'Videos';$('vidsL').innerHTML=ev.videos.map(v=>`<li><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${esc(tr(v.t))}</a></li>`).join('');}
 $('when').textContent = fmt(new Date(st)) + '–' + hm(new Date(en));
 if(ev.zones){$('zones').hidden=false;$('zones').innerHTML=ev.zones.map(z=>`<div><span>${esc(tr(z[0]))}</span><b>${new Date(st).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z[1]})}</b></div>`).join('');}
 $('cal').hidden = false;
