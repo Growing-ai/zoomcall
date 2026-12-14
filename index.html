@@ -145,7 +145,7 @@ body.alarm .join.hot{box-shadow:0 0 0 4px rgba(216,30,30,.3)}
     "video": "vM79jFDTjmQ",
     "showFrom": "2026-12-15T17:45:00+02:00",
     "start": "2026-12-15T18:00:00+02:00",
-    "end": "2026-12-15T19:30:00+02:00",
+    "end": "2026-12-15T18:15:00+02:00",
     "sections": [
       {
         "title": "Faktai",
@@ -205,7 +205,8 @@ const qs = new URLSearchParams(location.search);
 let lang = (qs.get('lang')||'').toLowerCase();
 try{ if(lang==='lt'||lang==='en') localStorage.setItem('lang',lang); else lang = localStorage.getItem('lang')||''; }catch(e){}
 if(lang!=='lt' && lang!=='en') lang = /^lt\b/i.test(navigator.language||'') ? 'lt' : 'en';
-{const e=C.event, n=Date.now(); if(e && e.lang && n >= Date.parse(e.showFrom||e.start) && n < Date.parse(e.end||e.start)){ lang=e.lang; document.querySelector('.langs').hidden=true; }}
+const PV = qs.has('preview');
+{const e=C.event, n=Date.now(); if(e && e.lang && (PV || (n >= Date.parse(e.showFrom||e.start) && n < Date.parse(e.end||e.start)))){ lang=e.lang; document.querySelector('.langs').hidden=true; }}
 C.lang = lang;
 document.documentElement.lang = lang;
 const tr = v => v && typeof v==='object' && !Array.isArray(v) ? (v[lang] || v.lt || v.en || '') : v;
@@ -236,8 +237,8 @@ const now = Date.now();
 const ev = C.event && C.event.start ? C.event : null;
 const st = ev ? Date.parse(ev.start) : 0, en = ev ? Date.parse(ev.end || ev.start) : 0;
 const sf = ev && ev.showFrom ? Date.parse(ev.showFrom) : 0;
-const active = ev && now >= sf && now < en;
-if(ev && now < sf && sf - now < 2147483000) setTimeout(()=>location.reload(), sf - now + 500);                 // po pabaigos – grįžta į įprastą vaizdą
+const active = ev && (PV || (now >= sf && now < en));
+if(ev && !PV && now < sf && sf - now < 2147483000) setTimeout(()=>location.reload(), sf - now + 500);                 // po pabaigos – grįžta į įprastą vaizdą
 const R = active ? ev : C.default;
 const D = {kicker:tr(R.kicker), title:tr(R.title), desc:tr(R.desc), image:tr(R.image)};
 
@@ -277,7 +278,7 @@ $('ics').setAttribute('download',L.ics);
 
 function tick(){
   const t = Date.now(), left = st - t;
-  if(t >= en){ location.reload(); return; }
+  if(t >= en && !PV){ location.reload(); return; }
   if(left <= 0){
     $('count').hidden = true; $('whenRow').classList.add('live'); $('when').textContent = L.live;
     join.textContent = L.joinLive; join.classList.add('hot'); return;
