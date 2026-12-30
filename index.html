@@ -70,6 +70,9 @@ body.alarm h1{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spac
 body.alarm .kicker{color:#ff6b6b}
 body.alarm .join{background:#d81e1e}
 body.alarm .join.hot{box-shadow:0 0 0 4px rgba(216,30,30,.3)}
+body.party{--bg:#1a0b2e;--card:#26123f;--line:#4a2a6b;--warm:#ffb52e;--accent:#e8590c;--mute:#c9b3e0;background:radial-gradient(ellipse at top,#5b1a6e 0,#1a0b2e 65%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.music{cursor:pointer;font-family:inherit;border-color:var(--warm);color:var(--warm)}
 </style>
 </head>
 <body>
@@ -136,16 +139,27 @@ body.alarm .join.hot{box-shadow:0 0 0 4px rgba(216,30,30,.3)}
     "image": ""
   },
   "event": {
-    "kicker": "Nemokami mokymai · Zoom",
-    "title": "Tikslų Žemėlapių mokymai",
-    "desc": "Kaip susikurti savo 2027-ųjų Tikslų Žemėlapį. Jei savo žemėlapį jau pradėjai, turėk jį atsidaręs. Jei dar ne, užsiregistruok nemokamai mygtuku apačioje.",
-    "image": "images/tikslu-zemelapiai-15.jpg",
-    "link": "https://tiksluzemelapiai.lt",
-    "linkText": "Atidaryti tiksluzemelapiai.lt",
-    "showFrom": "2026-12-30T14:45:00+02:00",
-    "start": "2026-12-30T15:00:00+02:00",
+    "theme": "party",
+    "party": true,
+    "lang": "en",
+    "welcome": "🎉 Today we celebrate!",
+    "kicker": "Mangalore 🇮🇳 → back with us",
+    "title": "Welcome back, Rajesh Nair!",
+    "desc": "ತಂಡಕ್ಕೆ ಮರಳಿ ಸ್ವಾಗತ, ರಾಜೇಶ್! Welcome back to the team. We are so happy to have you with us again.",
+    "image": "rajesh.svg",
+    "showFrom": "2026-12-30T15:55:00+02:00",
+    "start": "2026-12-30T16:00:00+02:00",
     "end": "2026-12-30T17:00:00+02:00",
-    "lang": "lt"
+    "zones": [
+      [
+        "Lithuania",
+        "Europe/Vilnius"
+      ],
+      [
+        "Mangalore",
+        "Asia/Kolkata"
+      ]
+    ]
   }
 }
 </script>
@@ -213,6 +227,7 @@ if(ev.venue){$('venue').hidden=false;$('venueA').textContent=tr(ev.venue);$('ven
 if(ev.link){$('link').hidden=false;$('link').href=ev.link;$('link').textContent=tr(ev.linkText)||ev.link;}
 if(ev.program){$('prog').hidden=false;$('progT').innerHTML=ev.program.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(tr(r[1]))}</td></tr>`).join('');}
 if(ev.topics){$('tops').hidden=false;$('topsL').innerHTML=ev.topics.map(t=>`<li>${esc(tr(t))}</li>`).join('');}
+if(ev.party) party();
 if(ev.theme) document.body.classList.add(ev.theme);
 if(ev.video){$('img').hidden=true;$('vid').hidden=false;$('vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ev.video)}?rel=0&playsinline=1" title="${esc(D.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;}
 if(ev.sections){$('secs').innerHTML=ev.sections.map(x=>`<section class="${x.alert?'alert':''}"><h2>${esc(tr(x.title))}</h2><ul>${x.items.map(i=>`<li>${esc(tr(i))}</li>`).join('')}</ul></section>`).join('');}
@@ -245,6 +260,23 @@ function tick(){
 ['d','h','m','s'].forEach(k=>$('l'+k).textContent=L[k]);
 tick(); setInterval(tick,1000);
 
+// Šventė: konfeti ir muzika (naršyklės leidžia garsą tik paspaudus)
+function party(){
+  const cv=document.createElement('canvas'); cv.id='fx'; document.body.appendChild(cv);
+  const x=cv.getContext('2d'), cols=['#ff9933','#ffffff','#2fbf71','#ffb52e','#ff4d8d','#4dabf7'];
+  const fit=()=>{cv.width=innerWidth;cv.height=innerHeight}; fit(); addEventListener('resize',fit);
+  const P=Array.from({length:matchMedia('(prefers-reduced-motion: reduce)').matches?0:110},()=>({x:Math.random(),y:-Math.random(),v:.0015+Math.random()*.003,r:4+Math.random()*6,a:Math.random()*6,c:cols[Math.random()*6|0]}));
+  (function f(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y+=p.v;p.a+=.05;if(p.y>1.05){p.y=-.05;p.x=Math.random()}
+    x.save();x.translate(p.x*cv.width+Math.sin(p.a)*12,p.y*cv.height);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});requestAnimationFrame(f)})();
+  const b=document.createElement('button'); b.className='btn alt music'; b.textContent='🎵 Play the music'; join.after(b);
+  let ac,tm,n=0; const mel=[0,4,7,12,11,7,9,7,5,9,12,16,14,12,11,7], bas=[0,0,5,7];
+  const note=(f,t,d,v,w)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+  const hz=k=>261.63*Math.pow(2,k/12);
+  b.onclick=()=>{ if(tm){clearInterval(tm);tm=0;b.textContent='🎵 Play the music';return}
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); b.textContent='⏸ Stop the music';
+    tm=setInterval(()=>{const t=ac.currentTime+.03,i=n++%16;note(hz(mel[i]),t,.45,.16,'triangle');if(i%2===0)note(hz(bas[i>>2]-12),t,.35,.14,'sine');if(i%4===2)note(hz(mel[i]+12),t,.2,.05,'square')},210)};
+  join.addEventListener('click',()=>{if(tm)b.onclick()});
+}
 function hm(d){return d.toLocaleTimeString(C.lang==='en'?'en-GB':'lt-LT',{hour:'2-digit',minute:'2-digit'})}
 function fmt(d){
   if(C.lang==='en') return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+', '+hm(d);
